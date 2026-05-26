@@ -1,0 +1,4 @@
+No,Question (Conv 1 - Entity Switching),Expected Answer (Conv 1),Answer (Conv 1),Question (Conv 2 - Topic Switching),Expected Answer (Conv 2),Answer (Conv 2)
+1,Show me the anger score for demo-brand for July 2024.,24,,I need the purchase breakdown for demo-brand for July 2024.,4,
+2,Now show me the anger score for demo-rival instead.,18,,What about their happiness score for the same month?,7,
+3,And the consideration score for demo-rival in July 2024?,no data,,Show me the recommendation score for demo-rival.,1,
