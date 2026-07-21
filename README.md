@@ -2,9 +2,9 @@
 
 Automated QA tool that tests chatbot API responses against expected answers. It reads test cases from a CSV, runs each question through the chatbot in stateful conversation sessions, and reports which answers matched (yes / no / no data) along with the API's underlying context.
 
-> **About this project**
-> I built this tool during my internship at **Enlighty AI**. This is an **anonymized version**, published to showcase my work with all corporate-specific information removed — real credentials, API endpoints, internal client names, and proprietary test data have been replaced with generic placeholders and fictional sample data to protect company confidentiality.
+**About this project**
 
+>A generic regression-testing framework for conversational AI APIs, built to solve a problem I encountered while working on chatbot quality assurance.
 ---
 
 ## Features
