@@ -142,18 +142,18 @@ Expected output:
 
 ## Output Example
 
-After running, you'll see a summary report (illustrative numbers, not real results):
+After running, you'll see a summary report in this format:
 
 ```
 ==================================================
   EVALUATION REPORT
 ==================================================
-  Total questions tested : 120
-  Matches (yes)          : 104
-  Mismatches (no)        : 12
-  No data                : 4
-  Errors (skipped)       : 0
-  Accuracy               : 89.7%
+  Total questions tested : <n>
+  Matches (yes)          : <n>
+  Mismatches (no)        : <n>
+  No data                : <n>
+  Errors (skipped)       : <n>
+  Accuracy               : <yes / (yes + no)>
 ==================================================
   Results saved to: test_results.csv
 ```
