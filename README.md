@@ -1,22 +1,25 @@
-# Chatbot QA Automation
+# LLM Chatbot Evaluation Harness
 
-Automated QA tool that tests chatbot API responses against expected answers. It reads test cases from a CSV, runs each question through the chatbot in stateful conversation sessions, and reports which answers matched (yes / no / no data) along with the API's underlying context.
+An evaluation harness for LLM chatbot APIs. It runs a fixed regression set grouped into stateful multi-turn conversations, scores every answer against the expected one, and saves the context payload the bot answered from, so a reviewer can check it used the right data.
 
 **About this project**
 
->A generic regression-testing framework for conversational AI APIs, built to solve a problem I encountered while working on chatbot quality assurance.
+> Built during my internship at Enlighty AI (April–July 2026) to replace manual spot checks of the company's chatbot: the same 120-question set was rerun after each change and reviewed from a single output file. Company endpoints and data are not included; the sample data is synthetic.
+
+**How scoring works:** deterministic. An answer passes if it contains the expected answer (case-insensitive). There is no LLM-as-judge; the context column is for human review of cases that need judgment.
+
 ---
 
 ## Features
 
-- **Batch Testing** — Reads hundreds of test cases from a CSV file and processes them automatically
+- **Regression Set** — Reads hundreds of test cases from a CSV file and processes them automatically
 - **Stateful Conversation Sessions** — Each conversation column runs in one persistent chat session, so context carries across turns. This is what makes it possible to test multi-turn behavior such as **entity switching** and **topic switching** (e.g. "show me brand A", then "now do the same for brand B")
 - **Context Capture** — Records the API's underlying `context` payload (the actual data the bot used) alongside each answer, so you can manually verify the bot retrieved the *right data*, not just the right text
 - **Three-Way Comparison** — Classifies results as `yes` (match), `no` (mismatch), or `no data` (expected-empty)
 - **Fault Tolerance** — Handles server errors (5xx), timeouts, and network failures gracefully
 - **Auto Delimiter Detection** — Supports both comma (`,`) and semicolon (`;`) delimited CSV files
 - **HTML Sanitization** — Strips HTML tags from API responses before comparison
-- **Accuracy Report** — Prints a summary with match/mismatch counts and accuracy percentage
+- **Evaluation Report** — Prints a summary with match/mismatch counts and accuracy percentage
 - **Excel-Ready Output** — Exports results with UTF-8 BOM encoding for seamless Excel compatibility
 
 ---
@@ -25,7 +28,7 @@ Automated QA tool that tests chatbot API responses against expected answers. It 
 
 ```
 ┌─────────────┐     ┌──────────────┐     ┌─────────────────┐
-│  CSV Input   │────▶│  QA Engine   │────▶│  Chatbot API    │
+│  CSV Input   │────▶│ Eval Harness │────▶│  Chatbot API    │
 │  (questions) │     │  (Python)    │◀────│  (REST endpoint)│
 └─────────────┘     └──────┬───────┘     └─────────────────┘
                            │
@@ -50,8 +53,8 @@ Automated QA tool that tests chatbot API responses against expected answers. It 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/bugraguclu/chatbot-qa-automation.git
-cd chatbot-qa-automation
+git clone https://github.com/bugraguclu/llm-chatbot-eval-harness.git
+cd llm-chatbot-eval-harness
 ```
 
 ### 2. Install dependencies
@@ -85,7 +88,7 @@ Edit `.env` with your actual API credentials:
 
 Place your test cases file in the project root. See [`sample_data/test_cases_example.csv`](sample_data/test_cases_example.csv) for the expected format.
 
-### 2. Run the automation
+### 2. Run the evaluation
 
 ```bash
 python chatbot_qa.py
@@ -139,18 +142,18 @@ Expected output:
 
 ## Output Example
 
-After running, you'll see a summary report (the numbers below are illustrative):
+After running, you'll see a summary report (illustrative numbers, not real results):
 
 ```
 ==================================================
-  QA AUTOMATION REPORT
+  EVALUATION REPORT
 ==================================================
-  Total questions tested : 150
-  Matches (yes)          : 132
-  Mismatches (no)        : 14
+  Total questions tested : 120
+  Matches (yes)          : 104
+  Mismatches (no)        : 12
   No data                : 4
   Errors (skipped)       : 0
-  Accuracy               : 90.4%
+  Accuracy               : 89.7%
 ==================================================
   Results saved to: test_results.csv
 ```

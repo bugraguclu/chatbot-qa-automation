@@ -1,7 +1,7 @@
 """
-Chatbot QA Automation Script
-=============================
-Automated quality assurance tool for testing a conversational AI / chatbot API.
+LLM Chatbot Evaluation Harness
+==============================
+Runs a regression set against an LLM chatbot API and scores the answers.
 
 For each conversation column the script opens a single chat session and sends its
 questions in order, so the chatbot's context carries across turns. This is what
@@ -155,7 +155,7 @@ def is_data_row(first_cell: Any) -> bool:
 
 
 def main() -> None:
-    """Main function to run the QA automation."""
+    """Runs the evaluation."""
     token = get_auth_token()
     if not token:
         print("[FATAL] Could not obtain auth token. Exiting.")
@@ -176,7 +176,7 @@ def main() -> None:
 
     stats = {"total": 0, "yes": 0, "no": 0, "no data": 0, "errors": 0}
 
-    print("[START] QA automation is running...\n")
+    print("[START] Evaluation is running...\n")
 
     # Outer loop: each conversation column gets its own persistent session.
     for conv in conv_maps:
@@ -223,7 +223,7 @@ def main() -> None:
     decided = stats["yes"] + stats["no"]
     accuracy = (stats["yes"] / decided * 100) if decided else 0
     print("\n" + "=" * 50)
-    print("  QA AUTOMATION REPORT")
+    print("  EVALUATION REPORT")
     print("=" * 50)
     print(f"  Total questions tested : {stats['total']}")
     print(f"  Matches (yes)          : {stats['yes']}")
