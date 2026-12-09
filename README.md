@@ -12,14 +12,14 @@ An evaluation harness for LLM chatbot APIs. It runs a fixed regression set group
 
 ## Features
 
-- **Regression Set** — Reads hundreds of test cases from a CSV file and processes them automatically
+- **Regression Set** — Reads the test cases from a CSV file (120 questions in the internship runs) and runs them all automatically
 - **Stateful Conversation Sessions** — Each conversation column runs in one persistent chat session, so context carries across turns. This is what makes it possible to test multi-turn behavior such as **entity switching** and **topic switching** (e.g. "show me brand A", then "now do the same for brand B")
 - **Context Capture** — Records the API's underlying `context` payload (the actual data the bot used) alongside each answer, so you can manually verify the bot retrieved the *right data*, not just the right text
 - **Three-Way Comparison** — Classifies results as `yes` (match), `no` (mismatch), or `no data` (expected-empty)
 - **Fault Tolerance** — Handles server errors (5xx), timeouts, and network failures gracefully
 - **Auto Delimiter Detection** — Supports both comma (`,`) and semicolon (`;`) delimited CSV files
 - **HTML Sanitization** — Strips HTML tags from API responses before comparison
-- **Evaluation Report** — Prints a summary with match/mismatch counts and accuracy percentage
+- **Evaluation Report** — Prints a summary with match/mismatch counts and accuracy: the share of `yes` among `yes` + `no`
 - **Excel-Ready Output** — Exports results with UTF-8 BOM encoding for seamless Excel compatibility
 
 ---
@@ -179,7 +179,7 @@ After running, you'll see a summary report in this format:
 |--------|---------|
 | Question | The test question |
 | Expected Answer | What the bot should say |
-| Expected Context | *filled by script* — the API's raw `context` payload (JSON) |
+| Expected Context | *filled by script* — the API's raw `context` payload (JSON): the data the bot actually answered from, kept for review |
 | Answer | *filled by script* — the bot's actual answer (HTML stripped) |
 | Same? | *filled by script* — `yes` / `no` / `no data` |
 
